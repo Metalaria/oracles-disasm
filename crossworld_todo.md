@@ -21,3 +21,7 @@ Graphical bugs
 * grabbing strange flute in ages from shop shows 000 rupees - FR: fixed (status bar tiles over the shop prices, see gfxHeader20)
 * flying in to rolling ridge peg tree, the tree has 123, etc graphics - FR: fixed (gfx_hud back to 32 tiles)
 * rosa doors re-lock after some condition??? - ask Nitroz
+Seasons finished first, then Ages (reported on romhacking.net, v1.5) - FR: fixed
+* past portal below the maku tree stayed closed after saving it: it opened "until the seed satchel", which comes from Seasons; now until the Tune of Echoes (fr/test_seasons_first.py)
+* Moosh called with the flute from Seasons couldn't be ridden (Ages' wMooshState knows nothing of it): the companion whose flute Link has can be ridden when called with it or left somewhere (frCompanionFluteOwned), story scenes unchanged; both games
+* mystery seeds from Seasons: after Ambi's guard took them at the palace gate, the mystery seed tree still had the soldier take Link to the palace, where nothing plays anymore (menu and items disabled)

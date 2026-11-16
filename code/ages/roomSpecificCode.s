@@ -101,6 +101,12 @@ _roomSpecificCode3:
 	call getThisRoomFlags
 	bit 6,a
 	ret nz
+	; FR: not once Ambi's guard took the mystery seeds at the palace gate (they
+	; can come from Seasons): the soldier took Link to a room where that scene
+	; doesn't play anymore, menu and items disabled
+	ld a,GLOBALFLAG_0b
+	call checkGlobalFlag
+	ret nz
 	ld a,TREASURE_MYSTERY_SEEDS
 	call checkTreasureObtained
 	ret nc

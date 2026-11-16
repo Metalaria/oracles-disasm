@@ -2037,7 +2037,10 @@ interactionCodee1:
 	jr @setSubidBit7
 
 @subid2Init:
-	ld a,TREASURE_SEED_SATCHEL
+	; FR: was "seed satchel obtained": the satchel can come from Seasons (the
+	; inventory is common), and Link was stuck in the past after saving the maku
+	; tree. Open until Link can open it himself.
+	ld a,TREASURE_TUNE_OF_ECHOES
 	call checkTreasureObtained
 	jr c,@commonInit
 

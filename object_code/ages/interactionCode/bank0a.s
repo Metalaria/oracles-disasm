@@ -217,6 +217,20 @@ interactionCode5f:
 	ld l,SpecialObject.state
 	ld a,$0c
 	ld (hl),a
+
+	; FR: remembered in this room, like after dismounting him: if his flute
+	; came from the other game, he can still be ridden (frCompanionFluteOwned)
+	ld a,(wAnimalCompanion)
+	ld hl,wRememberedCompanionId
+	ldi (hl),a
+	ld a,(wActiveGroup)
+	ldi (hl),a
+	ld a,(wActiveRoom)
+	ldi (hl),a
+	ld a,(wLastAnimalMountPointY)
+	ldi (hl),a
+	ld a,(wLastAnimalMountPointX)
+	ld (hl),a
 	jr @deleteSelf
 
 

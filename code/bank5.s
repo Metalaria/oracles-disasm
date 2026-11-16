@@ -1785,6 +1785,39 @@ _companionSetAnimationAndGotoState5:
 	ret
 
 ;;
+; FR: the inventory is common to both games, so Link can have a companion's flute
+; that the other game gave: this game's story didn't, and the companion stayed
+; a character waiting for his cutscene (Moosh called with his flute in Ages
+; after finishing Seasons). He can be ridden when called with it or found where
+; he was left (wRememberedCompanionId, set by the flute call and when
+; dismounting). Story scenes are unchanged: INTERACID_COMPANION_SPAWNER clears
+; wRememberedCompanionId when it places a companion.
+;
+; @param	a	Companion state (wRickyState, wDimitriState, wMooshState)
+; @param	d	Companion object
+; @param[out]	a	Same, with bit 7 (got his flute) set in that case
+frCompanionFluteOwned:
+	push bc
+	push de
+	ld b,a
+	ld a,(wFluteIcon)
+	add SPECIALOBJECTID_RICKY-1
+	ld c,a
+	ld a,(wRememberedCompanionId)
+	cp c
+	jr nz,+
+	ld e,SpecialObject.id
+	ld a,(de)
+	cp c
+	jr nz,+
+	set 7,b
++
+	ld a,b
+	pop de
+	pop bc
+	ret
+
+;;
 ; Called on initialization of companion. Checks if its current position is ok to spawn at?
 ; If so, this sets the companion's state to [var03]+1.
 ;
@@ -10300,6 +10333,7 @@ _rickyStateB:
 	ld l,SpecialObject.var39
 	ld (hl),$10
 	ld a,(wRickyState)
+	call frCompanionFluteOwned
 
 .ifdef ROM_AGES
 	bit 7,a
@@ -11671,6 +11705,7 @@ _dimitriState0:
 	ld (hl),a ; [counter2] = $02
 
 	ld a,(wDimitriState)
+	call frCompanionFluteOwned
 .ifdef ROM_AGES
 	bit 7,a
 	jr nz,@setAnimation
@@ -12685,8 +12720,9 @@ _mooshState0:
 	ldi (hl),a ; [angle] = $02
 
 	ld hl,wMooshState
-	ld a,$80
-	and (hl)
+	ld a,(hl)
+	call frCompanionFluteOwned
+	and $80
 	jr nz,@setAnimation
 
 .ifdef ROM_AGES
