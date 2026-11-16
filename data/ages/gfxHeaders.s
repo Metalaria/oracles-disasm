@@ -202,6 +202,7 @@ gfxHeader02:
 	m_GfxHeader spr_titlescreen_sprites $8380 $3d|$80
 	m_GfxHeader gfx_titlecombo_1 $8800 $7f|$80
 	m_GfxHeader gfx_titlecombo_2 $9000 $7f|$80
+	m_GfxHeader gfx_titlecombo_3 $9001 $7f|$80 ; FR: VRAM bank 1, tiles beyond 256
 	m_GfxHeader map_titlecombo $9800 $23|$80
 	m_GfxHeader flg_titlecombo $9801 $23
 gfxHeader03:
