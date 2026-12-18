@@ -838,16 +838,25 @@ interactionCode90:
 @subid7Init:
 	call checkIsLinkedGame
 	jp z,interactionDelete
-	call getThisRoomFlags
-	bit 7,a
+	; FR: was "$4d" (pyramid jewel in the original Seasons numbering, scent
+	; seedling in the crossworld one): Vire put down a scent seedling, and
+	; having it already (from Ages) made the jewel vanish. The room flag bit 7
+	; was set by that wrong check, so look at the jewel itself: saves that
+	; got stuck get it back.
+	ld a,TREASURE_PYRAMID_JEWEL
+	call checkTreasureObtained
+	jp c,interactionDelete
+	ld a,(wInsertedJewels)
+	bit TREASURE_PYRAMID_JEWEL-TREASURE_ROUND_JEWEL,a
 	jp nz,interactionDelete
+	call getThisRoomFlags
 	bit 5,a
 	jp z,interactionDelete
 	call getFreeInteractionSlot
 	ret nz
-	ld (hl),$60
+	ld (hl),INTERACID_TREASURE
 	inc l
-	ld (hl),$4d
+	ld (hl),TREASURE_PYRAMID_JEWEL
 	inc l
 	ld (hl),$01
 	jp objectCopyPosition
@@ -1075,7 +1084,7 @@ interactionCode90:
 	jp interactionDelete
 
 @subid7State1:
-	ld a,$4d
+	ld a,TREASURE_PYRAMID_JEWEL ; FR: was $4d (see @subid7Init)
 	call checkTreasureObtained
 	ret nc
 	call getThisRoomFlags
